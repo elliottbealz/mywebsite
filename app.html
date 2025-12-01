@@ -1,0 +1,256 @@
+<!-- 
+ Elliott Beals
+ IS202-001
+ 11/24/2025 
+ -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don't Press the Button</title>
+
+    <!-- All styles in this file (as required) -->
+    <style>
+        /* Page layout */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #02263a; /* deep ocean blue to match shark page */
+            color: #f4f8fb;
+        }
+
+        /* Header (simple version that still matches your site vibe) */
+        header {
+            background: linear-gradient(#aee7ff, #76c4f4);
+            color: #ffffff;
+            padding: 16px 20px;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ff1b1b; /* jaws red */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            margin: 0;
+        }
+
+        .header-nav a {
+            color: #ff4c4c;
+            text-decoration: none;
+            margin-left: 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .header-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main app area */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-card {
+            background-color: rgba(0, 0, 0, 0.35);
+            border-radius: 12px;
+            padding: 24px 22px 26px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .app-card h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 24px;
+            color: #ffbcbc;
+        }
+
+        .app-card p {
+            margin-top: 6px;
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+        }
+
+        /* Big red "do not press" button */
+        #dangerBtn {
+            background-color: #ff1b1b;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 30px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #991010;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s;
+        }
+
+        #dangerBtn:hover {
+            background-color: #ff4c4c;
+        }
+
+        #dangerBtn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #991010;
+        }
+
+        /* Message text */
+        #message {
+            margin-top: 18px;
+            min-height: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .click-count {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        /* Small note at bottom of card */
+        .tiny-note {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Shake animation for fun */
+        .shake {
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            50% { transform: translateX(4px); }
+            75% { transform: translateX(-4px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.8rem;
+            background-color: #011521;
+            color: #9fb4c7;
+        }
+
+        @media (max-width: 650px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .header-nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .app-card {
+                padding: 20px 16px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <h1 class="header-title">Don't Press the Button</h1>
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="resume.html">Résumé</a>
+                <a href="scratch.html">Shark Page</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="app-card" id="appCard">
+            <h2>Seriously. Just leave it alone.</h2>
+            <p>
+                This tiny web app tracks how many times you ignore clear instructions
+                and press the button anyway.
+            </p>
+
+            <button id="dangerBtn">DON'T PRESS THIS BUTTON</button>
+
+            <div id="message"></div>
+            <div class="click-count" id="clickCountText"></div>
+
+            <p class="tiny-note">
+                Refresh the page to reset your questionable life choices.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        &copy; <span id="year"></span> Elliott’s Totally Serious Experiments
+    </footer>
+
+    <!-- All JavaScript in this file (as required) -->
+    <script>
+        var button = document.getElementById("dangerBtn");
+        var message = document.getElementById("message");
+        var clickCountText = document.getElementById("clickCountText");
+        var appCard = document.getElementById("appCard");
+
+        var clickCount = 0;
+
+        var messages = [
+            "Wow. That was literally the one thing I told you not to do.",
+            "You pressed it again. This feels personal now.",
+            "At this point, I'm just impressed by your commitment.",
+            "Fun fact: bull sharks also ignore warnings. You two would get along.",
+            "Okay, last warning. Nothing special happens if you keep going.",
+            "You’re still going. This is no longer a button. It’s a personality test.",
+            "If this were a real lab, you’d have failed the impulse-control study.",
+            "Honestly… I respect it."
+        ];
+
+        button.onclick = function () {
+            clickCount = clickCount + 1;
+
+            var index = clickCount - 1;
+            if (index >= messages.length) {
+                index = messages.length - 1;
+            }
+
+            message.textContent = messages[index];
+            clickCountText.textContent = "Times pressed: " + clickCount;
+
+            // restart shake animation by toggling the class
+            var existingClass = appCard.className;
+            existingClass = existingClass.replace(" shake", "");
+            appCard.className = existingClass + " shake";
+        };
+
+        var yearSpan = document.getElementById("year");
+        yearSpan.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
